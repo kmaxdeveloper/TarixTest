@@ -4,7 +4,9 @@ import com.google.firebase.database.*
 
 class FirebaseManager() {
 
-    private val database = FirebaseDatabase.getInstance().getReference("TarixTest")
+    private val database = FirebaseDatabase.getInstance().getReference("TarixTest").also {
+        it.keepSynced(true)
+    }
 
     // Bir martalik ma'lumot o'qish
     fun <T> readData(path: String, clazz: Class<T>, onComplete: (T?, String?) -> Unit) {

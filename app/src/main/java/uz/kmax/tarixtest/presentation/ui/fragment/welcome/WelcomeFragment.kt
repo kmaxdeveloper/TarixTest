@@ -16,7 +16,6 @@ import javax.inject.Inject
 @AndroidEntryPoint
 class WelcomeFragment: BaseFragmentWC<FragmentWelcomeBinding>(FragmentWelcomeBinding::inflate) {
     private lateinit var adapter: WelcomeAdapter
-    private val dialogTestTypeSelection = DialogTestTypeSelection()
 
     @Inject
     lateinit var shared: SharedPref
@@ -26,23 +25,10 @@ class WelcomeFragment: BaseFragmentWC<FragmentWelcomeBinding>(FragmentWelcomeBin
         adapter = WelcomeAdapter(requireContext())
         binding.viewPager.adapter = adapter
         TabLayoutMediator(binding.indicator, binding.viewPager) { tab, position -> }.attach()
+        
         binding.start.setOnClickListener {
             shared.setWelcomeStatus(resume = false)
-            var statusChoose = shared.getChooseTestType()
-
-            if (statusChoose){
-                dialogTestTypeSelection.show(requireContext())
-            }else{
-                startMainFragment(SplashFragment())
-            }
-        }
-
-        dialogTestTypeSelection.setOnTypeListener {
-            shared.setChooseTestType(false)
-            shared.setTestType(it)
-        }
-
-        dialogTestTypeSelection.setOnDismissListener {
+            // Removed Test Type Selection logic. Defaults to what's in SharedPref.
             startMainFragment(SplashFragment())
         }
 

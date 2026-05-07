@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/white"
+    android:background="@color/backgroundColor"
     android:id="@+id/drawer_layout">
 
     <androidx.appcompat.widget.LinearLayoutCompat
@@ -14,7 +14,7 @@
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
             android:id="@+id/toolbar"
-            app:titleTextColor="@color/black"
+            app:titleTextColor="@color/textPrimary"
             android:background="@color/appTheme"
             android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar"
             app:popupTheme="@style/ThemeOverlay.AppCompat.Light"
@@ -42,7 +42,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_gravity="bottom"
-            app:itemTextColor="@color/black"
+            app:itemTextColor="@color/textPrimary"
             app:menu="@menu/menu_navigation_bottom" />
     </androidx.appcompat.widget.LinearLayoutCompat>
 
@@ -52,9 +52,9 @@
         android:id="@+id/navigationMenu"
         android:layout_gravity="start"
         app:headerLayout="@layout/nav_header"
-        app:itemTextColor="@color/black"
+        app:itemTextColor="@color/textPrimary"
         app:itemIconTint="@color/appTheme"
-        android:background="@color/white"
+        android:background="@color/backgroundColor"
         app:itemVerticalPadding="2dp"
         app:menu="@menu/nav_items" />
 </androidx.drawerlayout.widget.DrawerLayout>

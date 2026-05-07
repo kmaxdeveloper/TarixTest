@@ -61,7 +61,7 @@ class ContentFragment : BaseFragmentWC<FragmentContentBinding>(FragmentContentBi
 
     private fun ads(type: Int, contentLocation: String) {
         if (type == 1) {
-            adsManager.showAds(requireActivity()) {
+            adsManager.showAdsWithLimit(requireActivity()) {
                 replace(type, contentLocation)
             }
         }else{
@@ -90,8 +90,8 @@ class ContentFragment : BaseFragmentWC<FragmentContentBinding>(FragmentContentBi
             }
             else->{
                 Snackbar.make(binding.contentRecycleView, getString(R.string.contentWarningInfo), Snackbar.LENGTH_SHORT)
-                    .setBackgroundTint(Color.CYAN)
-                    .setTextColor(Color.BLACK)
+                    .setBackgroundTint(androidx.core.content.ContextCompat.getColor(requireContext(), R.color.primaryModern))
+                    .setTextColor(androidx.core.content.ContextCompat.getColor(requireContext(), R.color.onPrimaryModern))
                     .show()
             }
         }

@@ -2,174 +2,98 @@ package uz.kmax.tarixtest.data.tools.manager
 
 import android.content.Context
 import android.util.Log
-import android.widget.Toast
-import androidx.activity.result.ActivityResult
+import androidx.activity.result.ActivityResultCaller
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.IntentSenderRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.fragment.app.FragmentActivity
+import com.google.android.play.core.appupdate.AppUpdateInfo
 import com.google.android.play.core.appupdate.AppUpdateManager
 import com.google.android.play.core.appupdate.AppUpdateManagerFactory
 import com.google.android.play.core.appupdate.AppUpdateOptions
-import com.google.android.play.core.install.InstallStateUpdatedListener
 import com.google.android.play.core.install.model.AppUpdateType
-import com.google.android.play.core.install.model.InstallStatus
 import com.google.android.play.core.install.model.UpdateAvailability
-import com.google.android.play.core.ktx.isFlexibleUpdateAllowed
 import com.google.android.play.core.ktx.isImmediateUpdateAllowed
 
-class UpdateManager(context: Context) {
+/**
+ * Pro-level UpdateManager for Google Play In-App Updates
+ */
+class UpdateManager(private val context: Context) {
+    private val TAG = "UpdateManager"
+    private val appUpdateManager: AppUpdateManager = AppUpdateManagerFactory.create(context)
+    private lateinit var activityResultLauncher: ActivityResultLauncher<IntentSenderRequest>
+    
+    private var onNoUpdateAvailable: (() -> Unit)? = null
+    private var onUpdateFailed: ((Exception) -> Unit)? = null
 
-    private var onNotUpdateListener: (() -> Unit)? = null
-    fun setNotUpdateListener(listener: () -> Unit) { onNotUpdateListener = listener }
-    private var onUpdateDismissListener: (() -> Unit)? = null
-    fun setUpdateDismissListener(f: () -> Unit) { onUpdateDismissListener = f }
-    private var onFlexibleUpdateListener :(() -> Unit)? = null
-    fun setOnFlexibleUpdateListener(f :() -> Unit){ onFlexibleUpdateListener = f }
-    private lateinit var appUpdateManager: AppUpdateManager
-    private lateinit var activityResultLauncher : ActivityResultLauncher<IntentSenderRequest>
-    private var updateTypeImmediate = AppUpdateType.IMMEDIATE
-    private var updateTypeFlexible = AppUpdateType.FLEXIBLE
-    private var type = 1
+    /**
+     * Callbacks for state management
+     */
+    fun setOnNoUpdateAvailableListener(listener: () -> Unit) { onNoUpdateAvailable = listener }
+    fun setOnUpdateFailedListener(listener: (Exception) -> Unit) { onUpdateFailed = listener }
 
-    fun init(context: Context) {
-        appUpdateManager = AppUpdateManagerFactory.create(context)
-    }
-
-    fun initLauncher(activity: FragmentActivity){
-        initResultLauncher(activity = activity)
-    }
-
-    fun update(upType: Int) {
-        when (upType) {
-            1 -> {
-                type = 1
-                checkImmediateUpdate()
-            }
-
-            2 -> {
-                type = 2
-                checkFlexibleUpdate()
-                if (updateTypeImmediate == AppUpdateType.FLEXIBLE) {
-                    appUpdateManager.registerListener(installUpdateListener)
-                }
-            }
-        }
-    }
-
-    private fun checkImmediateUpdate() {
-        appUpdateManager.appUpdateInfo.addOnSuccessListener { info ->
-            val isUpdateAvailable = info.updateAvailability() == UpdateAvailability.UPDATE_AVAILABLE
-            val isUpdateAllowed = when (updateTypeImmediate) {
-                AppUpdateType.FLEXIBLE -> info.isFlexibleUpdateAllowed
-                AppUpdateType.IMMEDIATE -> info.isImmediateUpdateAllowed
-                else -> false
-            }
-
-            if (isUpdateAvailable && isUpdateAllowed) {
-                appUpdateManager.startUpdateFlowForResult(
-                    info,activityResultLauncher,
-                    AppUpdateOptions.newBuilder(AppUpdateType.IMMEDIATE).build()
-                )
+    /**
+     * Must be called in onCreate or onAttach of Activity/Fragment
+     */
+    fun registerLauncher(caller: androidx.activity.result.ActivityResultCaller) {
+        activityResultLauncher = caller.registerForActivityResult(
+            ActivityResultContracts.StartIntentSenderForResult()
+        ) { result ->
+            if (result.resultCode != FragmentActivity.RESULT_OK) {
+                Log.e(TAG, "Update flow failed or was cancelled by user. Result code: ${result.resultCode}")
+                // If immediate update is cancelled, we might want to close the app or fallback
+                onNoUpdateAvailable?.invoke() 
             } else {
-                onNotUpdateListener?.invoke()
+                Log.d(TAG, "Update flow completed successfully.")
             }
-        }.addOnCanceledListener {
-            onNotUpdateListener?.invoke()
         }
     }
 
-    private fun checkFlexibleUpdate() {
-        appUpdateManager.appUpdateInfo.addOnSuccessListener { info ->
-            val isUpdateAvailable = info.updateAvailability() == UpdateAvailability.UPDATE_AVAILABLE
-            val isUpdateAllowed = when (updateTypeFlexible) {
-                AppUpdateType.FLEXIBLE -> info.isFlexibleUpdateAllowed
-                AppUpdateType.IMMEDIATE -> info.isImmediateUpdateAllowed
-                else -> false
-            }
+    /**
+     * Starts the update check
+     */
+    fun checkUpdate(updateType: Int = AppUpdateType.IMMEDIATE) {
+        val appUpdateInfoTask = appUpdateManager.appUpdateInfo
 
-            if (isUpdateAvailable && isUpdateAllowed) {
-                appUpdateManager.startUpdateFlowForResult(
-                    info, activityResultLauncher,
-                    AppUpdateOptions.newBuilder(AppUpdateType.FLEXIBLE).build()
-                )
+        appUpdateInfoTask.addOnSuccessListener { appUpdateInfo ->
+            if (appUpdateInfo.updateAvailability() == UpdateAvailability.UPDATE_AVAILABLE &&
+                appUpdateInfo.isUpdateTypeAllowed(updateType)
+            ) {
+                Log.d(TAG, "Update available! Starting flow...")
+                startUpdateFlow(appUpdateInfo, updateType)
             } else {
-                onNotUpdateListener?.invoke()
+                Log.d(TAG, "No update available on Google Play.")
+                onNoUpdateAvailable?.invoke()
             }
-        }.addOnCanceledListener {
-            onNotUpdateListener?.invoke()
+        }.addOnFailureListener { e ->
+            Log.e(TAG, "Failed to check Google Play updates: ${e.message}")
+            onUpdateFailed?.invoke(e)
+            onNoUpdateAvailable?.invoke() // Fallback to next system
         }
     }
 
-    private val installUpdateListener = InstallStateUpdatedListener { state ->
-        if (state.installStatus() == InstallStatus.DOWNLOADED) {
-            onFlexibleUpdateListener?.invoke()
-        } else {
-            Toast.makeText(context, "NO Flexible Update!", Toast.LENGTH_SHORT).show()
-            onNotUpdateListener?.invoke()
-        }
-    }
-
-    fun onStarted() {
-        if (updateTypeImmediate == AppUpdateType.IMMEDIATE) {
-            appUpdateManager.appUpdateInfo.addOnSuccessListener { info ->
-                if (info.updateAvailability() == UpdateAvailability.DEVELOPER_TRIGGERED_UPDATE_IN_PROGRESS) {
-                    appUpdateManager.startUpdateFlowForResult(
-                        info, activityResultLauncher,
-                        AppUpdateOptions.newBuilder(AppUpdateType.IMMEDIATE).build()
-                    )
-                }
+    /**
+     * Resumes the update if it's already in progress
+     */
+    fun resumeUpdate() {
+        appUpdateManager.appUpdateInfo.addOnSuccessListener { appUpdateInfo ->
+            if (appUpdateInfo.updateAvailability() == UpdateAvailability.DEVELOPER_TRIGGERED_UPDATE_IN_PROGRESS) {
+                startUpdateFlow(appUpdateInfo, AppUpdateType.IMMEDIATE)
             }
         }
     }
 
-//    private var activityResultLauncher = fragmentActivity.registerForActivityResult(
-//        ActivityResultContracts.StartIntentSenderForResult()
-//    ) { result: ActivityResult ->
-//        if (result.resultCode != FragmentActivity.RESULT_OK) {
-//            transAction()
-//        } else if (result.resultCode == FragmentActivity.RESULT_CANCELED) {
-//            transAction()
-//        } else if (result.resultCode == FragmentActivity.RESULT_OK) {
-//            onNotUpdateListener?.invoke()
-//        } else {
-//            transAction()
-//        }
-//    }
-
-    fun initResultLauncher(activity: FragmentActivity){
-        activityResultLauncher = activity.registerForActivityResult(ActivityResultContracts.StartIntentSenderForResult()){result->
-            if (result.resultCode != FragmentActivity.RESULT_OK){
-                Log.d("TEST", "Result NOT OK")
-                transAction()
-            }else if (result.resultCode == FragmentActivity.RESULT_CANCELED){
-                Log.d("TEST", "Result Cancelled")
-                transAction()
-            }else if (result.resultCode == FragmentActivity.RESULT_OK){
-                Log.d("TEST", "Result OK")
-                onNotUpdateListener?.invoke()
-            }else{
-                Log.d("TEST", "Result Else")
-                transAction()
-            }
-        }
-    }
-
-    fun updateNow(){
-        appUpdateManager.completeUpdate()
-    }
-
-    fun transAction() {
-        if (type == 1) {
-            onUpdateDismissListener?.invoke()
-        } else {
-            onNotUpdateListener?.invoke()
-        }
-    }
-
-    fun onDestroy() {
-        if (updateTypeFlexible == AppUpdateType.FLEXIBLE) {
-            appUpdateManager.unregisterListener(installUpdateListener)
+    private fun startUpdateFlow(appUpdateInfo: AppUpdateInfo, updateType: Int) {
+        try {
+            appUpdateManager.startUpdateFlowForResult(
+                appUpdateInfo,
+                activityResultLauncher,
+                AppUpdateOptions.newBuilder(updateType).build()
+            )
+        } catch (e: Exception) {
+            Log.e(TAG, "Error starting update flow: ${e.message}")
+            onUpdateFailed?.invoke(e)
+            onNoUpdateAvailable?.invoke()
         }
     }
 }

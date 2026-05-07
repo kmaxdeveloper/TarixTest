@@ -10,20 +10,20 @@ android {
     namespace = "uz.kmax.tarixtest"
 
     compileSdk = 35
-
     defaultConfig {
         applicationId = "uz.kmax.tarixtest"
         minSdk = 24
         targetSdk = 35
-        versionCode = 21
-        versionName = "3.1.0"
+        versionCode = 26
+        versionName = "4.0.4"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
     buildTypes {
         release {
-            isMinifyEnabled = false
+            isMinifyEnabled = true
+            isShrinkResources = true
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
@@ -59,6 +59,7 @@ dependencies {
     implementation("nl.dionsegijn:konfetti-xml:2.0.3")
     implementation("nl.dionsegijn:konfetti:1.3.2")
     implementation ("com.airbnb.android:lottie:3.4.0")
+    implementation("com.google.android.play:app-update:2.1.0")
     implementation("com.google.android.play:app-update-ktx:2.1.0")
     implementation("androidx.lifecycle:lifecycle-viewmodel-ktx:2.8.7")
     implementation("androidx.lifecycle:lifecycle-livedata-ktx:2.8.7")
@@ -70,5 +71,12 @@ dependencies {
     // dagger
     implementation("com.google.dagger:hilt-android:2.50")
     kapt("com.google.dagger:hilt-compiler:2.50")
-    implementation("com.yandex.android:mobileads:7.12.3") // X.x.x o'rniga eng yangi versiyani qo'ying
+    
+    // AdMob Mediation Adapters
+    implementation("com.google.ads.mediation:unity:4.13.1.0")
+    implementation("com.google.ads.mediation:facebook:6.19.0.0")
+    implementation("com.google.ads.mediation:ironsource:8.7.0.0")
+    
+    // Standalone Yandex Ads
+    implementation("com.yandex.android:mobileads:7.12.3")
 }

@@ -1,5 +1,6 @@
 package uz.kmax.tarixtest.presentation.ui.fragment.main.content
 
+import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.LinearLayoutManager
 import dagger.hilt.android.AndroidEntryPoint
 import uz.kmax.base.fragment.BaseFragmentWC
@@ -22,6 +23,7 @@ class HistoricalPersonListFragment : BaseFragmentWC<FragmentHistoricalPersonList
     private var dataFilter = Filter()
     private var language = ""
     private var personPath : String = ""
+    private var fullList = ArrayList<HistoricalPersonListData>()
 
     @Inject
     lateinit var sharedPref: SharedPref
@@ -31,7 +33,7 @@ class HistoricalPersonListFragment : BaseFragmentWC<FragmentHistoricalPersonList
 
     override fun onViewCreated() {
         val window = requireActivity().window
-        window.statusBarColor = this.resources.getColor(R.color.appTheme)
+        // statusBarColor handled by MainActivity
 
         adsManager.init()
 
@@ -55,19 +57,43 @@ class HistoricalPersonListFragment : BaseFragmentWC<FragmentHistoricalPersonList
         binding.recyclerView.layoutManager = LinearLayoutManager(requireContext())
         binding.recyclerView.adapter = adapter
 
-        adapter.setOnItemSendListener {path->
+        // Search logic
+        binding.searchEditText.addTextChangedListener(object : android.text.TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
+                filterList(s.toString())
+            }
+            override fun afterTextChanged(s: android.text.Editable?) {}
+        })
+
+        adapter.setOnItemSendListener { path ->
             personPath = path.personLocation
             adsManager.showAds(requireActivity()){
                 startMainFragment(HistoricalPersonFragment(path.personLocation))
             }
         }
+    }
 
+    private fun filterList(query: String) {
+        val filteredList = if (query.isEmpty()) {
+            fullList
+        } else {
+            val result = ArrayList<HistoricalPersonListData>()
+            for (item in fullList) {
+                if (item.personName.contains(query, ignoreCase = true)) {
+                    result.add(item)
+                }
+            }
+            result
+        }
+        adapter.setItems(filteredList)
     }
 
     private fun getHistoricalPersonListData() {
         firebaseManager.observeList("Content/$language/HistoricalPersonList", HistoricalPersonListData::class.java){
             if (it != null){
-                adapter.setItems(dataFilter.filterHistoricalPerson(it))
+                fullList = dataFilter.filterHistoricalPerson(it)
+                adapter.setItems(fullList)
             }
         }
     }

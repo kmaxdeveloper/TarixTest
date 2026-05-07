@@ -19,3 +19,34 @@
 # If you keep the line number information, uncomment this to
 # hide the original source file name.
 #-renamesourcefileattribute SourceFile
+
+# Facebook / Meta Audience Network
+-dontwarn com.facebook.infer.annotation.**
+-keep class com.facebook.ads.** { *; }
+
+# Unity Ads
+-dontwarn com.unity3d.ads.**
+-dontwarn com.unity3d.services.**
+-keep class com.unity3d.ads.** { *; }
+-keep class com.unity3d.services.** { *; }
+-keep class com.google.ads.mediation.unity.** { *; }
+
+# General
+-ignorewarnings
+-keepattributes SourceFile,LineNumberTable
+-keepattributes *Annotation*
+# Domain Models - Keep properties for serialization
+-keep class uz.kmax.tarixtest.domain.models.** { *; }
+-keepclassmembers class uz.kmax.tarixtest.domain.models.** { *; }
+
+# Firebase Models
+-keepattributes Signature
+-keepclassmembers class * {
+  @com.google.firebase.database.PropertyName <fields>;
+}
+-keepnames class com.google.firebase.** { *; }
+
+# Handle 16KB Page Size issues and warnings
+-dontwarn java.lang.invoke.*
+-dontwarn javax.annotation.**
+-keep class android.support.annotation.Keep

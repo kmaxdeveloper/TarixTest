@@ -102,4 +102,12 @@ class SharedPref(var context: Context) {
     }
 
     fun getAnimationStatus() = preferences.getBoolean("ANIMATION_STATUS",false)
+
+    fun setNightMode(mode: Int) {
+        editor = preferences.edit()
+        editor.putInt("NIGHT_MODE", mode)
+        editor.apply()
+    }
+
+    fun getNightMode() = preferences.getInt("NIGHT_MODE", androidx.appcompat.app.AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM)
 }

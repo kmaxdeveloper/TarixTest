@@ -15,13 +15,13 @@ class BookListAdapter :
     override fun bind(binding: ItemBookBinding, item: BaseBookData) {
         binding.bookName.text = item.bookName
         binding.bookTitle.text = item.bookTitle
-        binding.bookSize.text = "Book Size : ${item.bookSize}"
-        binding.bookRelease.text = "Book Release : ${item.bookRelease}"
+        binding.bookSize.text = item.bookSize
+        binding.bookRelease.text = item.bookRelease
         setDataToView(binding, item.bookLocation)
         if (item.bookVisibility == 1) {
             binding.contentNewOld.visibility = View.VISIBLE
         } else {
-            binding.contentNewOld.visibility = View.INVISIBLE
+            binding.contentNewOld.visibility = View.GONE
         }
         binding.bookLayout.setOnClickListener {
             sendData(item)

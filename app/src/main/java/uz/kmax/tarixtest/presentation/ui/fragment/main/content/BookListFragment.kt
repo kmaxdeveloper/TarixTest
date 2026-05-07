@@ -42,8 +42,6 @@ class BookListFragment() : BaseFragmentWC<FragmentBookListBinding>(FragmentBookL
     lateinit var adsManager: AdsManager
 
     override fun onViewCreated() {
-        val window = requireActivity().window
-        window.statusBarColor = this.resources.getColor(R.color.appTheme)
         firebaseManager = FirebaseManager()
         language = shared.getLanguage().toString()
         getBookListData()
@@ -53,7 +51,7 @@ class BookListFragment() : BaseFragmentWC<FragmentBookListBinding>(FragmentBookL
 
         adsManager.init()
 
-        binding.back.setOnClickListener {
+        binding.toolbar.setNavigationOnClickListener {
             startMainFragment(MenuFragment())
         }
 

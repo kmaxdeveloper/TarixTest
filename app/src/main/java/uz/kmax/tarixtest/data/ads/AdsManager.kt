@@ -66,6 +66,20 @@ class AdsManager @Inject constructor(
         }
     }
 
+    private var interstitialCounter = 0
+    private val SHOW_AD_EVERY = 3
+
+    /** Har 3-chi kirishda reklama ko'rsatadi (kirish uchun) */
+    fun showAdsWithLimit(activity: Activity, onResultShowAds: ((boolean: Boolean) -> Unit)? = null) {
+        interstitialCounter++
+        if (interstitialCounter % SHOW_AD_EVERY == 0) {
+            showAds(activity, onResultShowAds)
+        } else {
+            onResultShowAds?.invoke(false)
+        }
+    }
+
+    /** Doimo 100% ko'rsatadi (orqaga qaytish uchun) */
     fun showAds(activity: Activity,onResultShowAds: ((boolean:Boolean) -> Unit)? = null){
         if (admobManager.admobIsReady()){
             admobManager.showInterstitialAd(activity){

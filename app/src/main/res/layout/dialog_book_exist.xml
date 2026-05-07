@@ -1,143 +1,131 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    xmlns:app="http://schemas.android.com/apk/res-auto">
-    <androidx.constraintlayout.widget.ConstraintLayout
-        android:layout_width="360dp"
+    android:background="#99000000">
+
+    <com.google.android.material.card.MaterialCardView
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_marginHorizontal="32dp"
+        app:cardBackgroundColor="@color/surfaceColor"
+        app:cardCornerRadius="24dp"
+        app:cardElevation="8dp"
+        app:strokeWidth="0dp"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        android:background="@drawable/style_btn">
-        <Space
-            android:id="@+id/spaceDialog"
-            android:layout_width="match_parent"
-            android:layout_height="15dp"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"/>
-        <androidx.appcompat.widget.AppCompatImageView
-            android:id="@+id/notExistImage"
-            android:layout_width="120dp"
-            android:layout_height="120dp"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/spaceDialog"
-            android:layout_marginTop="10dp"
-            app:srcCompat="@drawable/image_not_exists"/>
-        <androidx.appcompat.widget.AppCompatTextView
-            android:id="@+id/bookNotExistText"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            app:layout_constraintTop_toBottomOf="@id/notExistImage"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            android:layout_marginTop="10dp"
-            android:textSize="24sp"
-            android:textColor="@color/black"
-            android:fontFamily="@font/madimi"
-            android:text="Kitob Qurilmadan topilmadi" />
-        <androidx.appcompat.widget.AppCompatTextView
-            android:id="@+id/bookNotExistText2"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            app:layout_constraintTop_toBottomOf="@id/bookNotExistText"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            android:layout_marginTop="10dp"
-            android:textSize="24sp"
-            android:textColor="@color/black"
-            android:fontFamily="@font/madimi"
-            android:text="Kitob yuklab olinsinmi ?" />
-        <androidx.appcompat.widget.AppCompatTextView
-            android:id="@+id/bookSizeText"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            app:layout_constraintTop_toBottomOf="@id/bookNotExistText2"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            android:layout_marginTop="10dp"
-            android:textSize="24sp"
-            android:textColor="@color/black"
-            android:fontFamily="@font/madimi"
-            android:text="Kitob Hajmi : 3.2 MB" />
-        <androidx.appcompat.widget.LinearLayoutCompat
-            android:id="@+id/layoutBtn"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            app:layout_constraintTop_toBottomOf="@id/bookSizeText"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
-            android:gravity="center_horizontal"
-            android:layout_marginTop="10dp">
-            <androidx.appcompat.widget.AppCompatButton
-                android:id="@+id/downloadBook"
-                android:layout_width="wrap_content"
-                android:padding="15dp"
-                android:background="@drawable/style_btn"
-                android:layout_margin="8dp"
-                android:textColor="@color/black"
-                android:layout_height="65dp"
-                android:text="Yuklash"/>
-            <androidx.appcompat.widget.AppCompatButton
-                android:id="@+id/dismissDownload"
-                android:layout_width="125dp"
-                android:layout_height="65dp"
-                android:background="@drawable/style_btn"
-                android:textColor="@color/black"
-                android:text="Bekor qilish"
-                android:layout_margin="8dp"/>
-        </androidx.appcompat.widget.LinearLayoutCompat>
-        <Space
-            android:id="@+id/space2"
-            android:layout_width="match_parent"
-            android:layout_height="10dp"
-            app:layout_constraintTop_toBottomOf="@id/layoutBtn"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"/>
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
 
         <androidx.appcompat.widget.LinearLayoutCompat
-            android:id="@+id/downloadLayout"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            app:layout_constraintTop_toBottomOf="@id/space2"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintEnd_toEndOf="parent"
+            android:orientation="vertical"
             android:gravity="center"
-            android:visibility="gone"
-            android:orientation="vertical">
+            android:padding="24dp">
+
+            <androidx.appcompat.widget.AppCompatImageView
+                android:id="@+id/notExistImage"
+                android:layout_width="120dp"
+                android:layout_height="120dp"
+                app:srcCompat="@drawable/image_not_exists"
+                android:layout_marginBottom="16dp"/>
+
             <androidx.appcompat.widget.AppCompatTextView
-                android:id="@+id/downloadInfo"
+                android:id="@+id/bookNotExistText"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                app:layout_constraintBottom_toTopOf="@id/progressDownload"
-                app:layout_constraintStart_toStartOf="parent"
-                android:text="Yuklanmoqda....."
-                android:textColor="@color/black"
-                app:layout_constraintEnd_toEndOf="parent"/>
+                android:text="Kitob qurilmadan topilmadi"
+                android:textColor="@color/textPrimary"
+                app:fontFamily="@font/madimi"
+                android:textSize="22sp"
+                android:gravity="center"
+                android:layout_marginBottom="8dp"/>
+
             <androidx.appcompat.widget.AppCompatTextView
-                android:id="@+id/progressPercentDownload"
+                android:id="@+id/bookNotExistText2"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                app:layout_constraintBottom_toTopOf="@id/progressDownload"
-                app:layout_constraintStart_toStartOf="parent"
-                android:text="20 %"
-                android:textColor="@color/black"
-                app:layout_constraintEnd_toEndOf="parent"/>
-            <ProgressBar
-                android:id="@+id/progressDownload"
-                android:layout_width="160dp"
-                android:layout_height="10dp"
-                android:layout_marginStart="7dp"
-                android:layout_marginEnd="7dp"
-                style="@style/Widget.AppCompat.ProgressBar.Horizontal"
-                android:progress="0"/>
-            <Space
-                android:id="@+id/space3"
+                android:text="Kitob yuklab olinsinmi?"
+                android:textColor="@color/textSecondary"
+                android:textSize="18sp"
+                android:gravity="center"
+                android:layout_marginBottom="4dp"/>
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/bookSizeText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Kitob Hajmi : 3.2 MB"
+                android:textColor="@color/textSecondary"
+                android:textSize="16sp"
+                android:gravity="center"
+                android:layout_marginBottom="24dp"/>
+
+            <androidx.appcompat.widget.LinearLayoutCompat
+                android:id="@+id/layoutBtn"
                 android:layout_width="match_parent"
-                android:layout_height="15dp"/>
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/dismissDownload"
+                    style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                    android:layout_width="0dp"
+                    android:layout_height="56dp"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="8dp"
+                    android:text="Bekor qilish" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/downloadBook"
+                    style="@style/Widget.MaterialComponents.Button"
+                    android:layout_width="0dp"
+                    android:layout_height="56dp"
+                    android:layout_weight="1"
+                    android:layout_marginStart="8dp"
+                    android:text="Yuklash" />
+
+            </androidx.appcompat.widget.LinearLayoutCompat>
+
+            <androidx.appcompat.widget.LinearLayoutCompat
+                android:id="@+id/downloadLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:visibility="gone"
+                android:layout_marginTop="16dp">
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:id="@+id/downloadInfo"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Yuklanmoqda....."
+                    android:textColor="@color/textPrimary"
+                    android:textSize="16sp"
+                    android:layout_marginBottom="8dp"/>
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:id="@+id/progressPercentDownload"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="20 %"
+                    android:textColor="@color/textPrimary"
+                    android:textSize="14sp"
+                    android:layout_marginBottom="4dp"/>
+
+                <ProgressBar
+                    android:id="@+id/progressDownload"
+                    style="@style/Widget.AppCompat.ProgressBar.Horizontal"
+                    android:layout_width="match_parent"
+                    android:layout_height="10dp"
+                    android:progress="0"/>
+            </androidx.appcompat.widget.LinearLayoutCompat>
+
         </androidx.appcompat.widget.LinearLayoutCompat>
-    </androidx.constraintlayout.widget.ConstraintLayout>
+    </com.google.android.material.card.MaterialCardView>
+
 </androidx.constraintlayout.widget.ConstraintLayout>

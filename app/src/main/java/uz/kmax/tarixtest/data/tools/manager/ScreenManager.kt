@@ -17,7 +17,7 @@ object ScreenManager {
             }
 
             @Suppress("DEPRECATION")
-            window.statusBarColor = statusBarColor
+            // statusBarColor handled by MainActivity
             @Suppress("DEPRECATION")
             window.navigationBarColor = navigationBarColor
         } else {
@@ -29,7 +29,7 @@ object ScreenManager {
                             or View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
                     )
             @Suppress("DEPRECATION")
-            window.statusBarColor = statusBarColor
+            // statusBarColor handled by MainActivity
             @Suppress("DEPRECATION")
             window.navigationBarColor = navigationBarColor
         }

@@ -1,10 +1,9 @@
 package uz.kmax.tarixtest.presentation.ui.fragment.tool
 
 import android.content.Intent
-import android.graphics.Color
 import android.view.View
+import androidx.appcompat.app.AppCompatDelegate
 import androidx.fragment.app.activityViewModels
-import androidx.fragment.app.viewModels
 import com.google.android.material.snackbar.Snackbar
 import dagger.hilt.android.AndroidEntryPoint
 import uz.kmax.base.fragment.BaseFragmentWC
@@ -14,7 +13,6 @@ import uz.kmax.tarixtest.data.tools.tools.SharedPref
 import uz.kmax.tarixtest.databinding.FragmentSettingsBinding
 import uz.kmax.tarixtest.presentation.viewModel.SettingsViewModel
 import javax.inject.Inject
-import kotlin.getValue
 
 @AndroidEntryPoint
 class SettingsFragment : BaseFragmentWC<FragmentSettingsBinding>(FragmentSettingsBinding::inflate) {
@@ -25,51 +23,87 @@ class SettingsFragment : BaseFragmentWC<FragmentSettingsBinding>(FragmentSetting
 
     override fun onViewCreated() {
         sharedPref = SharedPref(requireContext())
+        
+        setupLanguageUI()
+        setupThemeAndSnowUI()
+        setTestType()
+        setupListeners()
+    }
+
+    private fun setupLanguageUI() {
         val language : String = sharedPref.getLanguage().toString()
         when(language){
             "uz" ->{
-                binding.langUz.setBackgroundResource(R.drawable.style_background)
                 binding.langUzSelected.visibility = View.VISIBLE
             }
-
             "en"->{
-                binding.langEng.setBackgroundResource(R.drawable.style_background)
                 binding.langEnSelected.visibility = View.VISIBLE
             }
         }
+    }
 
+    private fun setupThemeAndSnowUI() {
         binding.snowAnimationAble.isChecked = sharedPref.getAnimationStatus()
 
-        binding.snowAnimationAble.setOnCheckedChangeListener { button , isChecked->
-            if (isChecked){
-                binding.snowAnimationAble.isChecked = true
-                sharedPref.setSnowAnimationStatus(true)
-                snowControlViewModel.isSnowing.value = true
-            }else{
-                binding.snowAnimationAble.isChecked = false
-                sharedPref.setSnowAnimationStatus(false)
-                snowControlViewModel.isSnowing.value = false
+        val isSystemTheme = sharedPref.getNightMode() == AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM
+        binding.systemThemeSwitch.isChecked = isSystemTheme
+        binding.nightModeSwitch.alpha = if (isSystemTheme) 0.5f else 1.0f
+
+        val currentNightMode = resources.configuration.uiMode and android.content.res.Configuration.UI_MODE_NIGHT_MASK
+        binding.nightModeSwitch.isChecked = currentNightMode == android.content.res.Configuration.UI_MODE_NIGHT_YES
+    }
+
+    private fun setupListeners() {
+        binding.snowAnimationAble.setOnCheckedChangeListener { _, isChecked ->
+            binding.snowAnimationAble.isChecked = isChecked
+            sharedPref.setSnowAnimationStatus(isChecked)
+            snowControlViewModel.isSnowing.value = isChecked
+        }
+
+        binding.systemThemeSwitch.setOnCheckedChangeListener { _, isChecked ->
+            binding.nightModeSwitch.alpha = if (isChecked) 0.5f else 1.0f
+            val mode = if (isChecked) {
+                AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM
+            } else {
+                if (binding.nightModeSwitch.isChecked) AppCompatDelegate.MODE_NIGHT_YES else AppCompatDelegate.MODE_NIGHT_NO
+            }
+            sharedPref.setNightMode(mode)
+            AppCompatDelegate.setDefaultNightMode(mode)
+        }
+
+        binding.nightModeSwitch.setOnTouchListener { view, event ->
+            if (binding.systemThemeSwitch.isChecked) {
+                if (event.action == android.view.MotionEvent.ACTION_UP) {
+                    showCustomSnackBar(binding.root, "Avval Tizim mavzusini o'chiring!")
+                }
+                true // Consume touch, prevent toggle
+            } else {
+                false // Allow normal toggle
             }
         }
 
-        setTestType()
+        binding.nightModeSwitch.setOnCheckedChangeListener { _, isChecked ->
+            if (!binding.systemThemeSwitch.isChecked) {
+                val mode = if (isChecked) AppCompatDelegate.MODE_NIGHT_YES else AppCompatDelegate.MODE_NIGHT_NO
+                sharedPref.setNightMode(mode)
+                AppCompatDelegate.setDefaultNightMode(mode)
+            }
+        }
 
         binding.infinityHeartBtn.setOnClickListener {
             sharedPref.setTestType(1)
             setTestType()
-            showSnackBar(it)
+            showCustomSnackBar(binding.root, "Test rejimi muvaffaqiyatli o'zgartirildi!")
         }
 
         binding.costHeartBtn.setOnClickListener {
             sharedPref.setTestType(3)
             setTestType()
-            showSnackBar(it)
+            showCustomSnackBar(binding.root, "Test rejimi muvaffaqiyatli o'zgartirildi!")
         }
 
         binding.langUz.setOnClickListener {
             sharedPref.setLanguage(getString(R.string.lang_uz),requireContext())
-            binding.langUz.setBackgroundResource(R.drawable.style_background)
-            binding.langEng.background = null
             binding.langEnSelected.visibility = View.GONE
             binding.langUzSelected.visibility = View.VISIBLE
             val intent = Intent(requireContext(), MainActivity::class.java)
@@ -78,8 +112,6 @@ class SettingsFragment : BaseFragmentWC<FragmentSettingsBinding>(FragmentSetting
 
         binding.langEng.setOnClickListener {
             sharedPref.setLanguage(getString(R.string.lang_en),requireContext())
-            binding.langEng.setBackgroundResource(R.drawable.style_background)
-            binding.langUz.background = null
             binding.langUzSelected.visibility = View.GONE
             binding.langEnSelected.visibility = View.VISIBLE
             val intent = Intent(requireContext(), MainActivity::class.java)
@@ -87,10 +119,10 @@ class SettingsFragment : BaseFragmentWC<FragmentSettingsBinding>(FragmentSetting
         }
     }
 
-    private fun showSnackBar(view: View){
-        Snackbar.make(view, "Test rejimi muaffaqiyatli o'zgartirildi !", Snackbar.LENGTH_SHORT)
-            .setBackgroundTint(Color.BLUE)
-            .setTextColor(Color.WHITE)
+    private fun showCustomSnackBar(view: View, message: String){
+        Snackbar.make(view, message, Snackbar.LENGTH_SHORT)
+            .setBackgroundTint(android.graphics.Color.parseColor("#323232")) // Dark Gray background
+            .setTextColor(android.graphics.Color.WHITE) // White text
             .show()
     }
 

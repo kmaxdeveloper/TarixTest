@@ -34,9 +34,9 @@ class MenuFragment : BaseFragmentWC<FragmentMenuBinding>(FragmentMenuBinding::in
 
     override fun onViewCreated() {
         val window = requireActivity().window
-        window.statusBarColor = this.resources.getColor(R.color.appTheme)
+        // statusBarColor handled by MainActivity
 
-        InnerFragmentController.init(R.id.innerContainer, requireActivity().supportFragmentManager)
+        InnerFragmentController.init(R.id.innerContainer, childFragmentManager)
         replaceInnerFragment(TestListFragment())
 
         toggleBar = ActionBarDrawerToggle(

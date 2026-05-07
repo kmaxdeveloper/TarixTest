@@ -17,32 +17,25 @@ class HistoricalPersonListAdapter :
     override fun bind(binding: ItemHistoricalPersonBinding, item: HistoricalPersonListData) {
         binding.personName.text = item.personName
         binding.personYears.text = item.personYears
-        setDataToView(binding, item.personLocation)
-        if (item.personVisibility == 1) {
-            binding.personNewOld.visibility = View.VISIBLE
-        } else {
-            binding.personNewOld.visibility = View.INVISIBLE
-        }
-        binding.bookLayout.setOnClickListener {
-            sendData(item)
-        }
-    }
-
-    private fun setDataToView(binding: ItemHistoricalPersonBinding, path: String) {
-        val storage = Firebase.storage.getReference("TarixTest/Content/HistoricalPerson/$path")
-        val imageRef: StorageReference =
-            storage.child("image.png")
+        
+        // Image loading
+        val storage = Firebase.storage.getReference("TarixTest/Content/HistoricalPerson/${item.personLocation}")
+        val imageRef: StorageReference = storage.child("image.png")
 
         imageRef.getBytes(1024 * 1024)
             .addOnSuccessListener { image ->
-                binding.itemImage.setImageBitmap(
-                    BitmapFactory.decodeByteArray(
-                        image,
-                        0,
-                        image.size
-                    )
-                )
+                binding.itemImage.setImageBitmap(BitmapFactory.decodeByteArray(image, 0, image.size))
             }
+
+        if (item.personVisibility == 1) {
+            binding.personNewOld.visibility = View.VISIBLE
+        } else {
+            binding.personNewOld.visibility = View.GONE
+        }
+        
+        binding.root.setOnClickListener {
+            sendData(item)
+        }
     }
 
     override fun areContentsTheSame(oldItem: HistoricalPersonListData, newItem: HistoricalPersonListData) =

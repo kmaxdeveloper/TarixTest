@@ -20,7 +20,7 @@ class TestListAdapter() : BaseRecycleViewDU<ItemTestMenuBinding, MenuTestData>(I
         if (item.testNewOld == 1) {
             binding.testNewOld.visibility = View.VISIBLE
         } else {
-            binding.testNewOld.visibility = View.INVISIBLE
+            binding.testNewOld.visibility = View.GONE
         }
 
         binding.test.setOnClickListener {

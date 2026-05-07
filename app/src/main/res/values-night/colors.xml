@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Modern Premium Palette (Night Mode) -->
+    <color name="primaryModern">#00B8CC</color>
+    <color name="primaryDarkModern">#007A8A</color>
+    <color name="onPrimaryModern">#0F172A</color>
+    <color name="accentModern">#00B8CC</color>
+    
+    <color name="backgroundColor">#0F172A</color> <!-- Slate 900 -->
+    <color name="surfaceColor">#1E293B</color> <!-- Slate 800 -->
+    <color name="elevatedSurfaceColor">#334155</color> <!-- Slate 700 -->
+    
+    <color name="textPrimary">#F8FAFC</color> <!-- Slate 50 -->
+    <color name="textSecondary">#94A3B8</color> <!-- Slate 400 -->
+    <color name="textHint">#64748B</color> <!-- Slate 500 -->
+    
+    <!-- Toolbar colors for Night mode -->
+    <color name="toolbarBackground">@color/surfaceColor</color>
+    <color name="toolbarContentColor">@color/primaryModern</color>
+    
+    <color name="success">#4CAF50</color>
+    <color name="error">#FF5252</color> <!-- Lighter red for dark mode -->
+    <color name="warning">#FFB74D</color> <!-- Lighter orange for dark mode -->
+    
+    <color name="cardStroke">#1E293B</color>
+    <color name="shimmerColor">#1E293B</color>
+
+    <!-- Compatibility colors -->
+    <color name="color_winter">#00B8CC</color>
+    <color name="whiteBlue">#00B8CC</color>
+    <color name="white_blue">#007A8A</color>
+    <color name="appTheme">@color/primaryModern</color>
+    <color name="blue">@color/primaryModern</color>
+    <color name="silver">@color/textSecondary</color>
+    <color name="white_yellow">@color/warning</color>
+    <color name="green_500">@color/success</color>
+    <color name="gray_400">@color/textHint</color>
+    <color name="gray_200">@color/shimmerColor</color>
+    <color name="red">@color/error</color>
+    <color name="green">@color/success</color>
+    <color name="yellow">@color/warning</color>
+
+    <!-- Answer States (Night) -->
+    <color name="correct_answer_bg">#064E3B</color> <!-- Emerald 900 -->
+    <color name="wrong_answer_bg">#7F1D1D</color> <!-- Red 900 -->
+    <color name="selected_answer_bg">#134E4A</color> <!-- Teal 900 -->
+    <color name="correct_answer_text">#D1FAE5</color> <!-- Emerald 100 -->
+    <color name="wrong_answer_text">#FEE2E2</color> <!-- Red 100 -->
+</resources>

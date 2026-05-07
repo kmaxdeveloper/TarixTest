@@ -52,4 +52,9 @@
     <string name="attempsIsOver">No attempts remaining!</string>
     <string name="exit">Exit</string>
     <string name="snowAnimation">Snow Animation : </string>
+    <string name="ad_label">Reklama • Ad</string>
+    <string name="ad_label_cd">Advertisement label</string>
+    <string name="ad_icon_cd">Ad icon</string>
+    <string name="ad_cta_install">Install</string>
+    <string name="ad_cta_cd">Ad call to action button</string>
 </resources>

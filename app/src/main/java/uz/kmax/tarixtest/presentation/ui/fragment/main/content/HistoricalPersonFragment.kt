@@ -32,11 +32,14 @@ class HistoricalPersonFragment(private var path : String) : BaseFragmentWC<Fragm
         firebaseManager = FirebaseManager()
         language = sharedPref.getLanguage().toString()
 
+        val window = requireActivity().window
+        // statusBarColor handled by MainActivity
+
         onFragmentBackPressed {
             startMainFragment(HistoricalPersonListFragment())
         }
 
-        binding.back.setOnClickListener {
+        binding.toolbar.setNavigationOnClickListener {
             startMainFragment(HistoricalPersonListFragment())
         }
 
@@ -54,17 +57,13 @@ class HistoricalPersonFragment(private var path : String) : BaseFragmentWC<Fragm
     }
 
     private fun bindDataToView(data : HistoricalPersonData){
-        binding.personName.text = data.personName
+        binding.collapsingToolbar.title = data.personName
         binding.personBirth.text = data.personBirth
         binding.personDeath.text = data.personDeath
         binding.personType.text = data.personType
         binding.personAwards.text = data.personAwards
         binding.personWorks.text = data.personWorks
         binding.personAbout.text = data.personAboutExtend
-        if (data.personType.length > 10){
-            binding.personTypeLayout.orientation = LinearLayoutCompat.VERTICAL
-            binding.personTypeLayout.gravity = Gravity.CENTER_HORIZONTAL
-        }
 
         ImageLoader.loadImage("Content/HistoricalPerson/${data.personLocation}"){
             if (it != null){

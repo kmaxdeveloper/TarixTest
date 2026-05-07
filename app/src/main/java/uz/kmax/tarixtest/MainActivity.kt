@@ -22,6 +22,9 @@ class MainActivity : AppCompatActivity() {
     lateinit var shared: SharedPref
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        shared = SharedPref(this)
+        val mode = shared.getNightMode()
+        androidx.appcompat.app.AppCompatDelegate.setDefaultNightMode(mode)
         super.onCreate(savedInstanceState)
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)

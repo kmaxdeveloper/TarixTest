@@ -1,72 +1,77 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/test"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:id="@+id/test"
-    app:cardCornerRadius="16dp"
-    android:elevation="2dp"
-    app:cardBackgroundColor="@color/white"
-    android:layout_margin="5dp">
+    android:layout_marginHorizontal="12dp"
+    android:layout_marginVertical="8dp"
+    app:cardBackgroundColor="@color/surfaceColor"
+    app:cardCornerRadius="24dp"
+    app:cardElevation="2dp"
+    app:strokeColor="@color/primaryModern"
+    app:strokeWidth="3dp">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@drawable/style_item_menu"
-        android:layout_margin="2dp">
+        android:padding="8dp">
 
         <com.google.android.material.imageview.ShapeableImageView
             android:id="@+id/item_image"
-            android:layout_width="125dp"
-            android:layout_height="125dp"
-            android:layout_margin="10dp"
-            android:background="@color/black"
+            android:layout_width="110dp"
+            android:layout_height="110dp"
+            android:scaleType="centerCrop"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            android:backgroundTint="@color/white"
-            android:padding="5dp"
-            app:shapeAppearanceOverlay="@style/ShapeAppearanceOverlay.App.CornerSize50Percent"
-            app:srcCompat="@drawable/image_camera_not_allowed" />
+            app:shapeAppearanceOverlay="@style/ShapeAppearanceOverlay.App.CornerSize20Percent"
+            app:srcCompat="@drawable/image_camera_not_allowed"
+            tools:background="@color/shimmerColor" />
+
         <androidx.appcompat.widget.LinearLayoutCompat
-            android:layout_width="wrap_content"
-            android:layout_height="match_parent"
-            app:layout_constraintStart_toEndOf="@id/item_image"
-            app:layout_constraintTop_toTopOf="parent"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="8dp"
+            android:orientation="vertical"
             app:layout_constraintBottom_toBottomOf="parent"
-            android:layout_marginStart="10dp"
-            android:orientation="vertical">
+            app:layout_constraintEnd_toStartOf="@+id/testNewOld"
+            app:layout_constraintStart_toEndOf="@id/item_image"
+            app:layout_constraintTop_toTopOf="parent">
+
             <androidx.appcompat.widget.AppCompatTextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
                 android:id="@+id/testName"
-                android:text="@string/exampleTest"
-                android:textColor="@color/black"
-                android:layout_marginStart="10dp"
-                android:textSize="30sp"
-                android:layout_marginBottom="10dp"
-                android:maxWidth="210dp"
-                android:textStyle="bold"
-                android:fontFamily="@font/karla_light"/>
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/madimi"
+                android:text="Test nomi"
+                android:textColor="@color/textPrimary"
+                android:textSize="22sp"
+                android:textStyle="bold" />
+
             <androidx.appcompat.widget.AppCompatTextView
                 android:id="@+id/testCount"
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="@string/test"
-                android:textSize="25sp"
-                android:textColor="@color/black"
-                android:layout_marginStart="10dp"
-                android:layout_marginBottom="10dp"
-                android:fontFamily="@font/karla"
-                android:textStyle="bold"
-                android:maxWidth="210dp"/>
+                android:layout_marginTop="4dp"
+                android:fontFamily="@font/madimi"
+                android:text="Random"
+                android:textColor="@color/textSecondary"
+                android:textSize="16sp" />
+
         </androidx.appcompat.widget.LinearLayoutCompat>
+
         <androidx.appcompat.widget.AppCompatImageView
             android:id="@+id/testNewOld"
-            android:layout_width="60dp"
-            android:layout_height="60dp"
-            app:layout_constraintTop_toTopOf="parent"
+            android:layout_width="45dp"
+            android:layout_height="45dp"
+            android:visibility="gone"
             app:layout_constraintEnd_toEndOf="parent"
-            app:srcCompat="@drawable/image_new"/>
+            app:layout_constraintTop_toTopOf="parent"
+            app:srcCompat="@drawable/image_new"
+            tools:visibility="visible" />
+
     </androidx.constraintlayout.widget.ConstraintLayout>
-</androidx.cardview.widget.CardView>
+</com.google.android.material.card.MaterialCardView>

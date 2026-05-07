@@ -42,8 +42,29 @@ import javax.inject.Inject
 import kotlin.random.Random
 
 @AndroidEntryPoint
-class HeartTestFragment(private var testLocation: String, private var testCount: Int) :
+class HeartTestFragment() :
     BaseFragmentWC<FragmentTestHeartBinding>(FragmentTestHeartBinding::inflate) {
+    private var testLocation: String = ""
+    private var testCount: Int = 0
+
+    companion object {
+        fun newInstance(testLocation: String, testCount: Int): HeartTestFragment {
+            val fragment = HeartTestFragment()
+            val args = android.os.Bundle()
+            args.putString("testLocation", testLocation)
+            args.putInt("testCount", testCount)
+            fragment.arguments = args
+            return fragment
+        }
+    }
+
+    override fun onCreate(savedInstanceState: android.os.Bundle?) {
+        super.onCreate(savedInstanceState)
+        arguments?.let {
+            testLocation = it.getString("testLocation", "")
+            testCount = it.getInt("testCount", 0)
+        }
+    }
     private var testManager: TestManager = TestManager()
     private val testLinearLayouts by lazy { ArrayList<LinearLayoutCompat>() }
     private val variantList by lazy { ArrayList<AppCompatTextView>() }
@@ -132,6 +153,7 @@ class HeartTestFragment(private var testLocation: String, private var testCount:
                 binding.testCountLayout.getChildAt(i).visibility = View.GONE
             }
         }
+        testLinearLayouts.clear()
         for (i in 0 until binding.group.childCount) {
             if (binding.group.getChildAt(i) is LinearLayoutCompat) {
                 testLinearLayouts.add(binding.group.getChildAt(i) as LinearLayoutCompat)
@@ -140,6 +162,7 @@ class HeartTestFragment(private var testLocation: String, private var testCount:
 
         variantStyleRestart()
 
+        variantList.clear()
         variantList.add(binding.variantA)
         variantList.add(binding.variantB)
         variantList.add(binding.variantC)
@@ -181,18 +204,32 @@ class HeartTestFragment(private var testLocation: String, private var testCount:
             }
         } else {
             Snackbar.make(binding.nextBtn, "Variantni tanlang !", Snackbar.LENGTH_SHORT)
-                .setBackgroundTint(Color.BLUE)
-                .setTextColor(Color.WHITE)
+                .setBackgroundTint(androidx.core.content.ContextCompat.getColor(requireContext(), R.color.primaryModern))
+                .setTextColor(androidx.core.content.ContextCompat.getColor(requireContext(), R.color.onPrimaryModern))
                 .show()
         }
     }
 
     private fun loadDataToView() {
-        binding.question.text = testManager.getQuestion()
-        variantList[0].text = testManager.getVariantA()
-        variantList[1].text = testManager.getVariantB()
-        variantList[2].text = testManager.getVariantC()
-        variantList[3].text = testManager.getVariantD()
+        val currentQuestion = testManager.getQuestion()
+        binding.question.text = currentQuestion
+        
+        // Variantlarni yig'ish
+        val variants = arrayListOf<String>()
+        variants.add(testManager.getVariantA())
+        variants.add(testManager.getVariantB())
+        variants.add(testManager.getVariantC())
+        variants.add(testManager.getVariantD())
+        
+        // Aralashtirish
+        variants.shuffle()
+        
+        // UI-ga chiqarish
+        for (i in 0 until variantList.size) {
+            if (i < variants.size) {
+                variantList[i].text = variants[i]
+            }
+        }
 
         if (positionAnswer() == countTest - 1) {
             binding.nextBtn.text = getText(R.string.finish)
@@ -210,8 +247,8 @@ class HeartTestFragment(private var testLocation: String, private var testCount:
                         "Javob belgilangan keyingi savolga o'ting !",
                         Snackbar.LENGTH_SHORT
                     )
-                        .setBackgroundTint(Color.GREEN)
-                        .setTextColor(Color.WHITE)
+                        .setBackgroundTint(androidx.core.content.ContextCompat.getColor(requireContext(), R.color.success))
+                        .setTextColor(androidx.core.content.ContextCompat.getColor(requireContext(), R.color.onPrimaryModern))
                         .show()
                 }
             }
@@ -296,23 +333,17 @@ class HeartTestFragment(private var testLocation: String, private var testCount:
     }
 
     private fun ads() {
-        if (testManager.currentQuestionPosition >= 5) {
-            adsManager.showAds(requireActivity()) {
-                timer?.cancel()
-                startMainFragment(MenuFragment())
-            }
+        adsManager.showAds(requireActivity()) {
+            timer?.cancel()
+            startMainFragment(MenuFragment())
+        }
 
-            adsManager.setOnAdClickListener {
-                Toast.makeText(requireContext(), "Thank you bro !", Toast.LENGTH_SHORT).show()
-                timer?.cancel()
-                startMainFragment(MenuFragment())
-            }
+        adsManager.setOnAdClickListener {
+            timer?.cancel()
+            startMainFragment(MenuFragment())
+        }
 
-            adsManager.setOnAdDismissListener {
-                timer?.cancel()
-                startMainFragment(MenuFragment())
-            }
-        } else {
+        adsManager.setOnAdDismissListener {
             timer?.cancel()
             startMainFragment(MenuFragment())
         }

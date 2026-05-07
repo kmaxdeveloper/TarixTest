@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/white">
+    android:background="@color/backgroundColor">
 
     <androidx.appcompat.widget.LinearLayoutCompat
         android:id="@+id/messageLayout"
@@ -25,7 +25,7 @@
                 android:layout_height="wrap_content"
                 android:gravity="center"
                 android:text="@string/title"
-                android:textColor="@color/black"
+                android:textColor="@color/textPrimary"
                 android:maxWidth="350dp"
                 android:textSize="28sp"
                 android:fontFamily="@font/pre_hear_regular"/>
@@ -48,7 +48,7 @@
                 android:layout_height="wrap_content"
                 android:gravity="center"
                 android:text="@string/message"
-                android:textColor="@color/black"
+                android:textColor="@color/textPrimary"
                 android:maxWidth="350dp"
                 android:textSize="24sp"
                 android:fontFamily="@font/pre_hear_regular"/>

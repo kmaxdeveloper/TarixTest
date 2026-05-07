@@ -80,7 +80,7 @@ class TestListFragment : BaseFragmentWC<FragmentTestListBinding>(FragmentTestLis
     }
 
     private fun ads(testLocation: String, testCount: Int, testType: Int) {
-        adsManager.showAds(requireActivity()){
+        adsManager.showAdsWithLimit(requireActivity()){
             startTestFragment(testType,testLocation,testCount)
         }
 
@@ -99,7 +99,7 @@ class TestListFragment : BaseFragmentWC<FragmentTestListBinding>(FragmentTestLis
                 startTest(testType,testLocation,testCount)
             }
             3->{
-                replaceFragment(HeartTestFragment(testLocation,testCount))
+                replaceFragment(HeartTestFragment.newInstance(testLocation,testCount))
             }
 
             else -> {
@@ -122,14 +122,14 @@ class TestListFragment : BaseFragmentWC<FragmentTestListBinding>(FragmentTestLis
                     else -> {
                         Snackbar.make(binding.recyclerView, "Bu test dastur versiyasiga mos emas ! \n Dasturni yangilang", Snackbar.LENGTH_SHORT)
                             .setBackgroundTint(Color.WHITE)
-                            .setTextColor(Color.BLACK)
+                            .setTextColor(androidx.core.content.ContextCompat.getColor(requireContext(), R.color.onPrimaryModern))
                             .show()
                     }
                 }
             }else{
                 Snackbar.make(binding.recyclerView, "Texnik ishlar olib borilmoqda !", Snackbar.LENGTH_SHORT)
                     .setBackgroundTint(Color.WHITE)
-                    .setTextColor(Color.BLACK)
+                    .setTextColor(androidx.core.content.ContextCompat.getColor(requireContext(), R.color.onPrimaryModern))
                     .show()
             }
         }
@@ -138,11 +138,11 @@ class TestListFragment : BaseFragmentWC<FragmentTestListBinding>(FragmentTestLis
     private fun startTest(type: Int,testLocation: String,testCount: Int){
         when(type){
             1->{
-                startMainFragment(TimerTestFragment(testLocation,testCount))
+                startMainFragment(TimerTestFragment.newInstance(testLocation,testCount))
             }
 
             3->{
-                startMainFragment(HeartTestFragment(testLocation,testCount))
+                startMainFragment(HeartTestFragment.newInstance(testLocation,testCount))
             }
         }
     }

@@ -24,8 +24,29 @@ import javax.inject.Inject
 import kotlin.random.Random
 
 @AndroidEntryPoint
-class TestFragment(private var testLocation: String, private var testCount: Int) :
+class TestFragment() :
     BaseFragmentWC<FragmentTestBinding>(FragmentTestBinding::inflate) {
+    private var testLocation: String = ""
+    private var testCount: Int = 0
+
+    companion object {
+        fun newInstance(testLocation: String, testCount: Int): TestFragment {
+            val fragment = TestFragment()
+            val args = android.os.Bundle()
+            args.putString("testLocation", testLocation)
+            args.putInt("testCount", testCount)
+            fragment.arguments = args
+            return fragment
+        }
+    }
+
+    override fun onCreate(savedInstanceState: android.os.Bundle?) {
+        super.onCreate(savedInstanceState)
+        arguments?.let {
+            testLocation = it.getString("testLocation", "")
+            testCount = it.getInt("testCount", 0)
+        }
+    }
     private var testManager: TestManager = TestManager()
     private val testLinearLayouts by lazy { ArrayList<LinearLayoutCompat>() }
     private val variantList by lazy { ArrayList<AppCompatTextView>() }
@@ -160,8 +181,8 @@ class TestFragment(private var testLocation: String, private var testCount: Int)
             }
         } else {
             Snackbar.make(binding.nextBtn, "Variantni tanlang !", Snackbar.LENGTH_SHORT)
-                .setBackgroundTint(Color.BLUE)
-                .setTextColor(Color.WHITE)
+                .setBackgroundTint(androidx.core.content.ContextCompat.getColor(requireContext(), R.color.primaryModern))
+                .setTextColor(androidx.core.content.ContextCompat.getColor(requireContext(), R.color.onPrimaryModern))
                 .show()
         }
     }
@@ -189,8 +210,8 @@ class TestFragment(private var testLocation: String, private var testCount: Int)
                         "Javob belgilangan keyingi savolga o'ting !",
                         Snackbar.LENGTH_SHORT
                     )
-                        .setBackgroundTint(Color.GREEN)
-                        .setTextColor(Color.WHITE)
+                        .setBackgroundTint(androidx.core.content.ContextCompat.getColor(requireContext(), R.color.success))
+                        .setTextColor(androidx.core.content.ContextCompat.getColor(requireContext(), R.color.onPrimaryModern))
                         .show()
                 }
             }

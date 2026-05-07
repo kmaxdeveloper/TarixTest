@@ -20,7 +20,7 @@ class ContentAdapter : BaseRecycleViewDU<ItemContentMenuBinding, MenuContentData
                 val year : String= SimpleDateFormat("yyyy").format(Date())
                 binding.contentName.text = item.contentName
                 binding.contentTitle.text = "${day}.${month}.${year}"
-                binding.contentNewOld.visibility = View.INVISIBLE
+                binding.contentNewOld.visibility = View.GONE
                 setDataToView(binding,"DayHistory")
                 binding.test.setOnClickListener {
                     sendMessage(item.contentType,item.contentLocation)
@@ -34,7 +34,7 @@ class ContentAdapter : BaseRecycleViewDU<ItemContentMenuBinding, MenuContentData
                 if (item.contentNewOld == 1) {
                     binding.contentNewOld.visibility = View.VISIBLE
                 } else {
-                    binding.contentNewOld.visibility = View.INVISIBLE
+                    binding.contentNewOld.visibility = View.GONE
                 }
                 binding.test.setOnClickListener {
                     sendMessage(item.contentType,item.contentLocation)

@@ -6,21 +6,23 @@
     android:layout_height="match_parent"
     android:background="@color/blue"
     android:orientation="vertical">
+
     <uz.kmax.tarixtest.presentation.customview.SnowView3
         android:id="@+id/snowAnimation"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"/>
+        android:layout_height="match_parent" />
 
     <androidx.appcompat.widget.LinearLayoutCompat
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:orientation="vertical">
+
         <androidx.cardview.widget.CardView
             android:id="@+id/questionList"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_margin="8dp"
-            app:cardBackgroundColor="@color/white"
+            app:cardBackgroundColor="@color/surfaceColor"
             app:cardCornerRadius="16dp"
             app:cardElevation="16dp">
 
@@ -32,9 +34,9 @@
                 <androidx.appcompat.widget.AppCompatImageView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    app:srcCompat="@drawable/image_question_32px"
+                    android:layout_gravity="center_vertical"
                     android:layout_marginStart="10dp"
-                    android:layout_gravity="center_vertical"/>
+                    app:srcCompat="@drawable/image_question_32px" />
 
                 <androidx.appcompat.widget.AppCompatTextView
                     android:id="@+id/question"
@@ -42,7 +44,7 @@
                     android:layout_height="wrap_content"
                     android:padding="16dp"
                     android:text="Savol"
-                    android:textColor="@color/black"
+                    android:textColor="@color/textPrimary"
                     android:textSize="16sp" />
             </androidx.appcompat.widget.LinearLayoutCompat>
         </androidx.cardview.widget.CardView>
@@ -55,131 +57,139 @@
             android:layout_marginEnd="10dp"
             android:gravity="center"
             android:orientation="horizontal">
-            <androidx.appcompat.widget.AppCompatTextView
-                style="@style/TestCountStyle"/>
-            <androidx.appcompat.widget.AppCompatTextView
-                style="@style/TestCountStyle"/>
-            <androidx.appcompat.widget.AppCompatTextView
-                style="@style/TestCountStyle"/>
-            <androidx.appcompat.widget.AppCompatTextView
-                style="@style/TestCountStyle"/>
-            <androidx.appcompat.widget.AppCompatTextView
-                style="@style/TestCountStyle"/>
-            <androidx.appcompat.widget.AppCompatTextView
-                style="@style/TestCountStyle"/>
-            <androidx.appcompat.widget.AppCompatTextView
-                style="@style/TestCountStyle"/>
-            <androidx.appcompat.widget.AppCompatTextView
-                style="@style/TestCountStyle"/>
-            <androidx.appcompat.widget.AppCompatTextView
-                style="@style/TestCountStyle"/>
-            <androidx.appcompat.widget.AppCompatTextView
-                style="@style/TestCountStyle"/>
-            <androidx.appcompat.widget.AppCompatTextView
-                style="@style/TestCountStyle"/>
-            <androidx.appcompat.widget.AppCompatTextView
-                style="@style/TestCountStyle"/>
-            <androidx.appcompat.widget.AppCompatTextView
-                style="@style/TestCountStyle"/>
-            <androidx.appcompat.widget.AppCompatTextView
-                style="@style/TestCountStyle"/>
-            <androidx.appcompat.widget.AppCompatTextView
-                style="@style/TestCountStyle"/>
-            <androidx.appcompat.widget.AppCompatTextView
-                style="@style/TestCountStyle"/>
-            <androidx.appcompat.widget.AppCompatTextView
-                style="@style/TestCountStyle"/>
-            <androidx.appcompat.widget.AppCompatTextView
-                style="@style/TestCountStyle"/>
-            <androidx.appcompat.widget.AppCompatTextView
-                style="@style/TestCountStyle"/>
-            <androidx.appcompat.widget.AppCompatTextView
-                style="@style/TestCountStyle"/>
-            <androidx.appcompat.widget.AppCompatTextView
-                style="@style/TestCountStyle"/>
-            <androidx.appcompat.widget.AppCompatTextView
-                style="@style/TestCountStyle"/>
-            <androidx.appcompat.widget.AppCompatTextView
-                style="@style/TestCountStyle"/>
-            <androidx.appcompat.widget.AppCompatTextView
-                style="@style/TestCountStyle"/>
-            <androidx.appcompat.widget.AppCompatTextView
-                style="@style/TestCountStyle"/>
-            <androidx.appcompat.widget.AppCompatTextView
-                style="@style/TestCountStyle"/>
-            <androidx.appcompat.widget.AppCompatTextView
-                style="@style/TestCountStyle"/>
-            <androidx.appcompat.widget.AppCompatTextView
-                style="@style/TestCountStyle"/>
-            <androidx.appcompat.widget.AppCompatTextView
-                style="@style/TestCountStyle"/>
-            <androidx.appcompat.widget.AppCompatTextView
-                style="@style/TestCountStyle"/>
+
+            <androidx.appcompat.widget.AppCompatTextView style="@style/TestCountStyle" />
+
+            <androidx.appcompat.widget.AppCompatTextView style="@style/TestCountStyle" />
+
+            <androidx.appcompat.widget.AppCompatTextView style="@style/TestCountStyle" />
+
+            <androidx.appcompat.widget.AppCompatTextView style="@style/TestCountStyle" />
+
+            <androidx.appcompat.widget.AppCompatTextView style="@style/TestCountStyle" />
+
+            <androidx.appcompat.widget.AppCompatTextView style="@style/TestCountStyle" />
+
+            <androidx.appcompat.widget.AppCompatTextView style="@style/TestCountStyle" />
+
+            <androidx.appcompat.widget.AppCompatTextView style="@style/TestCountStyle" />
+
+            <androidx.appcompat.widget.AppCompatTextView style="@style/TestCountStyle" />
+
+            <androidx.appcompat.widget.AppCompatTextView style="@style/TestCountStyle" />
+
+            <androidx.appcompat.widget.AppCompatTextView style="@style/TestCountStyle" />
+
+            <androidx.appcompat.widget.AppCompatTextView style="@style/TestCountStyle" />
+
+            <androidx.appcompat.widget.AppCompatTextView style="@style/TestCountStyle" />
+
+            <androidx.appcompat.widget.AppCompatTextView style="@style/TestCountStyle" />
+
+            <androidx.appcompat.widget.AppCompatTextView style="@style/TestCountStyle" />
+
+            <androidx.appcompat.widget.AppCompatTextView style="@style/TestCountStyle" />
+
+            <androidx.appcompat.widget.AppCompatTextView style="@style/TestCountStyle" />
+
+            <androidx.appcompat.widget.AppCompatTextView style="@style/TestCountStyle" />
+
+            <androidx.appcompat.widget.AppCompatTextView style="@style/TestCountStyle" />
+
+            <androidx.appcompat.widget.AppCompatTextView style="@style/TestCountStyle" />
+
+            <androidx.appcompat.widget.AppCompatTextView style="@style/TestCountStyle" />
+
+            <androidx.appcompat.widget.AppCompatTextView style="@style/TestCountStyle" />
+
+            <androidx.appcompat.widget.AppCompatTextView style="@style/TestCountStyle" />
+
+            <androidx.appcompat.widget.AppCompatTextView style="@style/TestCountStyle" />
+
+            <androidx.appcompat.widget.AppCompatTextView style="@style/TestCountStyle" />
+
+            <androidx.appcompat.widget.AppCompatTextView style="@style/TestCountStyle" />
+
+            <androidx.appcompat.widget.AppCompatTextView style="@style/TestCountStyle" />
+
+            <androidx.appcompat.widget.AppCompatTextView style="@style/TestCountStyle" />
+
+            <androidx.appcompat.widget.AppCompatTextView style="@style/TestCountStyle" />
+
+            <androidx.appcompat.widget.AppCompatTextView style="@style/TestCountStyle" />
         </androidx.appcompat.widget.LinearLayoutCompat>
 
         <androidx.appcompat.widget.LinearLayoutCompat
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal"
             android:layout_marginTop="4dp"
             android:layout_marginBottom="2dp"
-            android:gravity="center">
+            android:gravity="center"
+            android:orientation="horizontal">
+
             <androidx.appcompat.widget.LinearLayoutCompat
                 android:layout_width="160dp"
                 android:layout_height="65dp"
-                android:orientation="horizontal"
                 android:layout_marginEnd="5dp"
+                android:background="@drawable/style_item_menu"
                 android:gravity="center_vertical"
-                android:background="@drawable/style_item_menu">
+                android:orientation="horizontal">
+
                 <androidx.appcompat.widget.AppCompatImageView
                     android:layout_width="45dp"
                     android:layout_height="45dp"
-                    android:padding="4dp"
                     android:layout_marginStart="8dp"
-                    app:srcCompat="@drawable/image_timer"/>
+                    android:padding="4dp"
+                    app:srcCompat="@drawable/image_timer" />
+
                 <androidx.appcompat.widget.AppCompatTextView
                     android:id="@+id/testTimer"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:textSize="24sp"
-                    android:textColor="@color/black"
                     android:layout_marginStart="4dp"
                     android:fontFamily="@font/madimi"
-                    android:text="00:00"/>
+                    android:text="00:00"
+                    android:textColor="@color/textPrimary"
+                    android:textSize="24sp" />
+
                 <androidx.appcompat.widget.AppCompatImageView
                     android:id="@+id/timerInfinity"
                     android:layout_width="45dp"
                     android:layout_height="45dp"
                     android:layout_marginStart="4dp"
-                    app:srcCompat="@drawable/image_infinity_32"
-                    android:visibility="gone"/>
+                    android:visibility="gone"
+                    app:srcCompat="@drawable/image_infinity_32" />
             </androidx.appcompat.widget.LinearLayoutCompat>
+
             <androidx.appcompat.widget.LinearLayoutCompat
                 android:layout_width="160dp"
                 android:layout_height="65dp"
                 android:layout_marginStart="5dp"
-                android:orientation="horizontal"
+                android:background="@drawable/style_item_menu"
                 android:gravity="center"
-                android:padding="4dp"
-                android:background="@drawable/style_item_menu">
+                android:orientation="horizontal"
+                android:padding="4dp">
+
                 <androidx.appcompat.widget.AppCompatImageView
                     android:id="@+id/imageHearth1"
                     android:layout_width="48dp"
                     android:layout_height="48dp"
                     android:padding="3dp"
-                    app:srcCompat="@drawable/image_heart"/>
+                    app:srcCompat="@drawable/image_heart" />
+
                 <androidx.appcompat.widget.AppCompatImageView
                     android:id="@+id/imageHearth2"
                     android:layout_width="48dp"
                     android:layout_height="48dp"
                     android:padding="3dp"
-                    app:srcCompat="@drawable/image_heart"/>
+                    app:srcCompat="@drawable/image_heart" />
+
                 <androidx.appcompat.widget.AppCompatImageView
                     android:id="@+id/imageHearth3"
                     android:layout_width="48dp"
                     android:layout_height="48dp"
                     android:padding="3dp"
-                    app:srcCompat="@drawable/image_heart"/>
+                    app:srcCompat="@drawable/image_heart" />
             </androidx.appcompat.widget.LinearLayoutCompat>
         </androidx.appcompat.widget.LinearLayoutCompat>
 
@@ -188,10 +198,10 @@
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_margin="8dp"
+            android:layout_marginBottom="10dp"
             android:layout_weight="4"
-            app:cardBackgroundColor="@color/white"
-            app:cardCornerRadius="16dp"
-            android:layout_marginBottom="10dp">
+            app:cardBackgroundColor="@color/surfaceColor"
+            app:cardCornerRadius="16dp">
 
             <androidx.appcompat.widget.LinearLayoutCompat
                 android:id="@+id/group"
@@ -205,21 +215,21 @@
 
                 <androidx.appcompat.widget.LinearLayoutCompat
                     style="@style/VariantStyle"
-                    android:padding="5dp"
                     android:layout_marginStart="5dp"
-                    android:layout_marginEnd="5dp">
+                    android:layout_marginEnd="5dp"
+                    android:padding="5dp">
 
                     <androidx.appcompat.widget.AppCompatTextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_margin="8dp"
-                        android:text="@string/text_A"
-                        android:textStyle="bold"
                         android:layout_gravity="center_vertical"
-                        android:textSize="18sp"
-                        android:textColor="@color/black"
+                        android:layout_margin="8dp"
+                        android:layout_marginStart="5dp"
                         android:fontFamily="@font/pre_hear_regular"
-                        android:layout_marginStart="5dp" />
+                        android:text="@string/text_A"
+                        android:textColor="@color/textPrimary"
+                        android:textSize="18sp"
+                        android:textStyle="bold" />
 
                     <androidx.appcompat.widget.AppCompatTextView
                         android:id="@+id/variantA"
@@ -227,7 +237,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginEnd="8dp"
                         android:text="variant A"
-                        android:textColor="@color/black"
+                        android:textColor="@color/textPrimary"
                         android:textSize="16sp" />
                 </androidx.appcompat.widget.LinearLayoutCompat>
 
@@ -237,21 +247,21 @@
 
                 <androidx.appcompat.widget.LinearLayoutCompat
                     style="@style/VariantStyle"
-                    android:padding="5dp"
                     android:layout_marginStart="5dp"
-                    android:layout_marginEnd="5dp">
+                    android:layout_marginEnd="5dp"
+                    android:padding="5dp">
 
                     <androidx.appcompat.widget.AppCompatTextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_margin="8dp"
-                        android:text="@string/text_B"
-                        android:textStyle="bold"
                         android:layout_gravity="center_vertical"
-                        android:textSize="18sp"
-                        android:textColor="@color/black"
+                        android:layout_margin="8dp"
+                        android:layout_marginStart="5dp"
                         android:fontFamily="@font/pre_hear_regular"
-                        android:layout_marginStart="5dp"/>
+                        android:text="@string/text_B"
+                        android:textColor="@color/textPrimary"
+                        android:textSize="18sp"
+                        android:textStyle="bold" />
 
                     <androidx.appcompat.widget.AppCompatTextView
                         android:id="@+id/variantB"
@@ -259,7 +269,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginEnd="8dp"
                         android:text="variant A"
-                        android:textColor="@color/black"
+                        android:textColor="@color/textPrimary"
                         android:textSize="16sp" />
                 </androidx.appcompat.widget.LinearLayoutCompat>
 
@@ -269,21 +279,21 @@
 
                 <androidx.appcompat.widget.LinearLayoutCompat
                     style="@style/VariantStyle"
-                    android:padding="5dp"
                     android:layout_marginStart="5dp"
-                    android:layout_marginEnd="5dp">
+                    android:layout_marginEnd="5dp"
+                    android:padding="5dp">
 
                     <androidx.appcompat.widget.AppCompatTextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_margin="8dp"
-                        android:text="@string/text_C"
                         android:layout_gravity="center_vertical"
-                        android:textSize="18sp"
-                        android:textStyle="bold"
-                        android:textColor="@color/black"
+                        android:layout_margin="8dp"
+                        android:layout_marginStart="5dp"
                         android:fontFamily="@font/pre_hear_regular"
-                        android:layout_marginStart="5dp" />
+                        android:text="@string/text_C"
+                        android:textColor="@color/textPrimary"
+                        android:textSize="18sp"
+                        android:textStyle="bold" />
 
                     <androidx.appcompat.widget.AppCompatTextView
                         android:id="@+id/variantC"
@@ -291,7 +301,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginEnd="8dp"
                         android:text="variant A"
-                        android:textColor="@color/black"
+                        android:textColor="@color/textPrimary"
                         android:textSize="16sp" />
                 </androidx.appcompat.widget.LinearLayoutCompat>
 
@@ -301,21 +311,21 @@
 
                 <androidx.appcompat.widget.LinearLayoutCompat
                     style="@style/VariantStyle"
-                    android:padding="5dp"
                     android:layout_marginStart="5dp"
-                    android:layout_marginEnd="5dp">
+                    android:layout_marginEnd="5dp"
+                    android:padding="5dp">
 
                     <androidx.appcompat.widget.AppCompatTextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_margin="8dp"
-                        android:text="@string/text_D"
-                        android:textStyle="bold"
                         android:layout_gravity="center_vertical"
-                        android:textSize="18sp"
-                        android:textColor="@color/black"
+                        android:layout_margin="8dp"
+                        android:layout_marginStart="5dp"
                         android:fontFamily="@font/pre_hear_regular"
-                        android:layout_marginStart="5dp" />
+                        android:text="@string/text_D"
+                        android:textColor="@color/textPrimary"
+                        android:textSize="18sp"
+                        android:textStyle="bold" />
 
                     <androidx.appcompat.widget.AppCompatTextView
                         android:id="@+id/variantD"
@@ -323,7 +333,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginEnd="8dp"
                         android:text="variant D"
-                        android:textColor="@color/black"
+                        android:textColor="@color/textPrimary"
                         android:textSize="16sp" />
                 </androidx.appcompat.widget.LinearLayoutCompat>
 
@@ -333,84 +343,11 @@
             </androidx.appcompat.widget.LinearLayoutCompat>
         </androidx.cardview.widget.CardView>
 
-        <androidx.cardview.widget.CardView
-            android:id="@+id/nativeAdCard"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_margin="8dp"
-            app:cardBackgroundColor="@color/white"
-            app:cardCornerRadius="16dp"
-            app:cardElevation="16dp"
-            android:visibility="gone" tools:visibility="visible"> <com.google.android.gms.ads.nativead.NativeAdView
-            android:id="@+id/nativeAdView"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content">
-
-            <androidx.constraintlayout.widget.ConstraintLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="2dp"
-                android:layout_marginEnd="2dp"
-                android:padding="10dp">
-
-                <androidx.appcompat.widget.AppCompatImageView
-                    android:id="@+id/ad_app_icon"
-                    android:layout_width="60dp"
-                    android:layout_height="60dp"
-                    app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintStart_toStartOf="parent"
-                    app:layout_constraintTop_toTopOf="parent"
-                    tools:srcCompat="@mipmap/ic_launcher" />
-
-                <androidx.appcompat.widget.AppCompatTextView
-                    android:id="@+id/ad_headline"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="8dp"
-                    android:layout_marginEnd="8dp"
-                    android:maxLines="1"
-                    android:textColor="@color/black"
-                    android:textSize="16sp"
-                    android:textStyle="bold"
-                    app:layout_constraintEnd_toStartOf="@id/ad_call_to_action"
-                    app:layout_constraintStart_toEndOf="@id/ad_app_icon"
-                    app:layout_constraintTop_toTopOf="@id/ad_app_icon"
-                    tools:text="Reklama Sarlavhasi" />
-
-                <androidx.appcompat.widget.AppCompatTextView
-                    android:id="@+id/ad_body"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:maxLines="2"
-                    android:textColor="@color/black"
-                    android:textSize="14sp"
-                    app:layout_constraintBottom_toBottomOf="@id/ad_app_icon"
-                    app:layout_constraintEnd_toEndOf="@id/ad_headline"
-                    app:layout_constraintStart_toStartOf="@id/ad_headline"
-                    app:layout_constraintTop_toBottomOf="@id/ad_headline"
-                    tools:text="Reklama haqida qisqacha matn..." />
-
-                <androidx.appcompat.widget.AppCompatButton
-                    android:id="@+id/ad_call_to_action"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:background="@drawable/style_btn" android:paddingHorizontal="16dp"
-                    android:textColor="@color/black"
-                    android:textSize="14sp"
-                    app:layout_constraintBottom_toBottomOf="parent"
-                    app:layout_constraintEnd_toEndOf="parent"
-                    app:layout_constraintTop_toTopOf="parent"
-                    tools:text="O'rnatish" />
-
-            </androidx.constraintlayout.widget.ConstraintLayout>
-        </com.google.android.gms.ads.nativead.NativeAdView>
-        </androidx.cardview.widget.CardView>
-
         <androidx.appcompat.widget.LinearLayoutCompat
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:padding="5dp"
-            android:layout_marginBottom="15dp">
+            android:layout_marginBottom="15dp"
+            android:padding="5dp">
 
             <androidx.appcompat.widget.AppCompatButton
                 android:id="@+id/back"
@@ -419,11 +356,11 @@
                 android:layout_marginStart="10dp"
                 android:layout_marginEnd="10dp"
                 android:layout_weight="1"
-                android:padding="10dp"
-                android:drawableStart="@drawable/image_back_32px"
                 android:background="@drawable/style_btn"
+                android:drawableStart="@drawable/image_back_32px"
+                android:padding="10dp"
                 android:text="@string/back"
-                android:textColor="@color/black"
+                android:textColor="@color/textPrimary"
                 android:textSize="18sp" />
 
             <androidx.appcompat.widget.AppCompatButton
@@ -433,11 +370,11 @@
                 android:layout_marginStart="10dp"
                 android:layout_marginEnd="10dp"
                 android:layout_weight="1"
-                android:padding="8dp"
-                android:drawableEnd="@drawable/image_finish_32px"
                 android:background="@drawable/style_btn"
+                android:drawableEnd="@drawable/image_finish_32px"
+                android:padding="8dp"
                 android:text="@string/finish"
-                android:textColor="@color/black"
+                android:textColor="@color/textPrimary"
                 android:textSize="14sp" />
 
             <androidx.appcompat.widget.AppCompatButton
@@ -448,11 +385,106 @@
                 android:layout_marginEnd="10dp"
                 android:layout_weight="1"
                 android:background="@drawable/style_btn"
-                android:text="@string/next"
                 android:drawableEnd="@drawable/image_next_32px"
                 android:padding="10dp"
-                android:textColor="@color/black"
+                android:text="@string/next"
+                android:textColor="@color/textPrimary"
                 android:textSize="18sp" />
         </androidx.appcompat.widget.LinearLayoutCompat>
+        <!-- ===========================
+     Pastki joyda chiqadigan reklama (UZ + EN)
+     =========================== -->
+        <androidx.cardview.widget.CardView
+            android:id="@+id/nativeAdCard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:layout_marginEnd="8dp"
+            android:layout_marginBottom="10dp"
+            android:visibility="gone"
+            app:cardBackgroundColor="@color/surfaceColor"
+            app:cardCornerRadius="10dp"
+            app:cardElevation="3dp"
+            tools:visibility="visible">
+
+            <com.google.android.gms.ads.nativead.NativeAdView
+                android:id="@+id/nativeAdView"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="8dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <!-- Reklama belgisi -->
+                    <TextView
+                        android:id="@+id/ad_label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="6dp"
+                        android:contentDescription="Advertisement label"
+                        android:text="Ad"
+                        android:textColor="@color/error"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
+
+                    <!-- Icon -->
+                    <ImageView
+                        android:id="@+id/ad_app_icon"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:layout_marginEnd="6dp"
+                        android:contentDescription="Ad icon"
+                        tools:srcCompat="@mipmap/ic_launcher" />
+
+                    <!-- Text bloki -->
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/ad_headline"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:ellipsize="end"
+                            android:maxLines="1"
+                            android:textColor="@color/textPrimary"
+                            android:textSize="14sp"
+                            android:textStyle="bold"
+                            tools:text="App Name or Ad Title" />
+
+                        <TextView
+                            android:id="@+id/ad_body"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:ellipsize="end"
+                            android:maxLines="1"
+                            android:textColor="@color/textPrimary"
+                            android:textSize="12sp"
+                            tools:text="Short ad text..." />
+                    </LinearLayout>
+
+                    <!-- Tugma (CTA) -->
+                    <androidx.appcompat.widget.AppCompatButton
+                        android:id="@+id/ad_call_to_action"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:backgroundTint="@color/primaryModern"
+                        android:contentDescription="Ad call to action button"
+                        android:minHeight="32dp"
+                        android:paddingHorizontal="10dp"
+                        android:text="Install"
+                        android:textAllCaps="false"
+                        android:textColor="@android:color/white"
+                        android:textSize="12sp" />
+                </LinearLayout>
+            </com.google.android.gms.ads.nativead.NativeAdView>
+        </androidx.cardview.widget.CardView>
     </androidx.appcompat.widget.LinearLayoutCompat>
 </androidx.constraintlayout.widget.ConstraintLayout>

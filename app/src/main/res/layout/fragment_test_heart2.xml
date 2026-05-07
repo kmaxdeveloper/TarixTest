@@ -4,7 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/blue"
+    android:background="@color/backgroundColor"
     android:orientation="vertical">
 
     <androidx.cardview.widget.CardView
@@ -12,7 +12,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_margin="8dp"
-        app:cardBackgroundColor="@color/white"
+        app:cardBackgroundColor="@color/surfaceColor"
         app:cardCornerRadius="16dp"
         app:cardElevation="16dp">
 
@@ -34,7 +34,7 @@
                 android:layout_height="wrap_content"
                 android:padding="16dp"
                 android:text="Savol"
-                android:textColor="@color/black"
+                android:textColor="@color/textPrimary"
                 android:textSize="16sp" />
         </androidx.appcompat.widget.LinearLayoutCompat>
     </androidx.cardview.widget.CardView>
@@ -134,7 +134,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:textSize="24sp"
-                android:textColor="@color/black"
+                android:textColor="@color/textPrimary"
                 android:layout_marginStart="4dp"
                 android:fontFamily="@font/madimi"
                 android:text="00:00"/>
@@ -181,7 +181,7 @@
         android:layout_height="0dp"
         android:layout_margin="8dp"
         android:layout_weight="4"
-        app:cardBackgroundColor="@color/white"
+        app:cardBackgroundColor="@color/surfaceColor"
         app:cardCornerRadius="16dp"
         android:layout_marginBottom="10dp">
 
@@ -209,7 +209,7 @@
                     android:textStyle="bold"
                     android:layout_gravity="center_vertical"
                     android:textSize="18sp"
-                    android:textColor="@color/black"
+                    android:textColor="@color/textPrimary"
                     android:fontFamily="@font/pre_hear_regular"
                     android:layout_marginStart="5dp" />
 
@@ -219,7 +219,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginEnd="8dp"
                     android:text="variant A"
-                    android:textColor="@color/black"
+                    android:textColor="@color/textPrimary"
                     android:textSize="16sp" />
             </androidx.appcompat.widget.LinearLayoutCompat>
 
@@ -241,7 +241,7 @@
                     android:textStyle="bold"
                     android:layout_gravity="center_vertical"
                     android:textSize="18sp"
-                    android:textColor="@color/black"
+                    android:textColor="@color/textPrimary"
                     android:fontFamily="@font/pre_hear_regular"
                     android:layout_marginStart="5dp"/>
 
@@ -251,7 +251,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginEnd="8dp"
                     android:text="variant A"
-                    android:textColor="@color/black"
+                    android:textColor="@color/textPrimary"
                     android:textSize="16sp" />
             </androidx.appcompat.widget.LinearLayoutCompat>
 
@@ -273,7 +273,7 @@
                     android:layout_gravity="center_vertical"
                     android:textSize="18sp"
                     android:textStyle="bold"
-                    android:textColor="@color/black"
+                    android:textColor="@color/textPrimary"
                     android:fontFamily="@font/pre_hear_regular"
                     android:layout_marginStart="5dp" />
 
@@ -283,7 +283,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginEnd="8dp"
                     android:text="variant A"
-                    android:textColor="@color/black"
+                    android:textColor="@color/textPrimary"
                     android:textSize="16sp" />
             </androidx.appcompat.widget.LinearLayoutCompat>
 
@@ -305,7 +305,7 @@
                     android:textStyle="bold"
                     android:layout_gravity="center_vertical"
                     android:textSize="18sp"
-                    android:textColor="@color/black"
+                    android:textColor="@color/textPrimary"
                     android:fontFamily="@font/pre_hear_regular"
                     android:layout_marginStart="5dp" />
 
@@ -315,7 +315,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginEnd="8dp"
                     android:text="variant D"
-                    android:textColor="@color/black"
+                    android:textColor="@color/textPrimary"
                     android:textSize="16sp" />
             </androidx.appcompat.widget.LinearLayoutCompat>
 
@@ -356,7 +356,7 @@
             android:drawableStart="@drawable/image_back_32px"
             android:background="@drawable/style_btn"
             android:text="@string/back"
-            android:textColor="@color/black"
+            android:textColor="@color/textPrimary"
             android:textSize="18sp" />
 
         <androidx.appcompat.widget.AppCompatButton
@@ -370,7 +370,7 @@
             android:drawableEnd="@drawable/image_finish_32px"
             android:background="@drawable/style_btn"
             android:text="@string/finish"
-            android:textColor="@color/black"
+            android:textColor="@color/textPrimary"
             android:textSize="14sp" />
 
         <androidx.appcompat.widget.AppCompatButton
@@ -384,7 +384,7 @@
             android:text="@string/next"
             android:drawableEnd="@drawable/image_next_32px"
             android:padding="10dp"
-            android:textColor="@color/black"
+            android:textColor="@color/textPrimary"
             android:textSize="18sp" />
     </androidx.appcompat.widget.LinearLayoutCompat>
 
