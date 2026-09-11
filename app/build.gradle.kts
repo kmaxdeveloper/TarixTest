@@ -9,13 +9,13 @@ plugins {
 android {
     namespace = "uz.kmax.tarixtest"
 
-    compileSdk = 35
+    compileSdk = 36
     defaultConfig {
         applicationId = "uz.kmax.tarixtest"
         minSdk = 24
-        targetSdk = 35
-        versionCode = 26
-        versionName = "4.0.4"
+        targetSdk = 36
+        versionCode = 27
+        versionName = "4.1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }

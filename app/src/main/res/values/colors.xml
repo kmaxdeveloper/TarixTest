@@ -47,4 +47,8 @@
     <color name="selected_answer_bg">#E0F2F1</color>
     <color name="correct_answer_text">#065F46</color>
     <color name="wrong_answer_text">#991B1B</color>
+
+    <!-- Colors -->
+    <color name="whiteBlue">#00B8CC</color>
+    <color name="white_blue">#007A8A</color>
 </resources>
